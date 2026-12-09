@@ -1,0 +1,17 @@
+{
+  "name": "campus-fintech-web",
+  "version": "1.2.0",
+  "private": true,
+  "description": "校园财智通 —— 大学生财商科普与个人财务智能助手",
+  "scripts": {
+    "build:css": "node scripts/build-compat.js",
+    "build:static": "node scripts/build-static.js",
+    "start": "node server.example.js",
+    "test": "node --test tests/audit.test.js",
+    "pack": "node scripts/pack.js"
+  },
+  "devDependencies": {
+    "chart.js": "^4.4.3",
+    "tailwindcss": "^3.4.17"
+  }
+}

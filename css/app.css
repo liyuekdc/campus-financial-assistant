@@ -1,0 +1,735 @@
+/* ==========================================================================
+ * 本地托管 WOFF2 字体（零外网阻塞 · 支持离线与国内网络直接访问）
+ * ========================================================================== */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
+ * 校园财智通 · Claude 温暖编辑质感 × Google M3 空间层级设计系统
+ * ========================================================================== */
+
+:root {
+  /* 色调层级 (Tonal Surfaces) */
+  --bg-canvas: #FAF9F5;
+  --bg-tonal: #F3F1EA;
+  --bg-surface: #FFFFFF;
+  --bg-pill: #E9E5DA;
+  --bg-pill-warm: #F5E6DF;
+  --bg-hover: #F7F5EF;
+
+  /* 边框层级 */
+  --border-subtle: #EAE6DC;
+  --border-strong: #DCD6C8;
+  --border-hover: #C9C1B0;
+
+  /* 文字层级 */
+  --text-primary: #1F1E1D;
+  --text-secondary: #5E5D59;
+  --text-muted: #8C8A84;
+
+  /* 品牌强调与语义色 */
+  --accent-charcoal: #1F1E1D;
+  --bg-charcoal-hover: #33312F;
+  --accent-clay: #C96442;
+  --accent-clay-hover: #B55636;
+  --accent-clay-line: #E6C9BC;
+  --semantic-forest: #2E6F5E;
+  --semantic-forest-soft: #E6F0ED;
+  --semantic-forest-line: #C4DDD6;
+  --semantic-brick: #B9382C;
+  --semantic-brick-soft: #F9EBE9;
+  --semantic-brick-line: #E8C5C0;
+  --semantic-ochre: #9A5B25;
+  --semantic-ochre-soft: #F7EFE4;
+  --semantic-ochre-line: #E6D2B8;
+
+  /* 字体家族 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STZhongsong", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 圆角与环境阴影 */
+  --radius-panel: 1.25rem;
+  --radius-card: 1.25rem;
+  --radius-tonal: 1rem;
+  --radius-input: 0.75rem;
+  --radius-pill: 9999px;
+
+  --shadow-ambient: 0 1px 2px rgba(31, 30, 29, 0.03), 0 8px 24px -12px rgba(31, 30, 29, 0.05);
+  --shadow-card-hover: 0 4px 16px -8px rgba(31, 30, 29, 0.08), 0 1px 3px rgba(31, 30, 29, 0.03);
+  --shadow-composer: 0 4px 20px -6px rgba(31, 30, 29, 0.07), 0 1px 3px rgba(31, 30, 29, 0.03);
+}
+
+/* ==================== 基础排版与画布 ==================== */
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(.font-editorial) {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 138, 132, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(94, 93, 89, 0.5);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==================== 表单控件与温和聚焦态 ==================== */
+:focus-visible {
+  outline: 1.5px solid var(--accent-charcoal);
+  outline-offset: 2px;
+}
+
+:where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.border-0),
+  select:not(.border-0),
+  textarea:not(.border-0)
+) {
+  border-radius: var(--radius-input);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.border-0):focus,
+select:not(.border-0):focus,
+textarea:not(.border-0):focus {
+  border-color: var(--accent-charcoal) !important;
+  box-shadow: 0 0 0 1px rgba(31, 30, 29, 0.16) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.border-0):focus:not(:focus-visible),
+select:not(.border-0):focus:not(:focus-visible),
+textarea:not(.border-0):focus:not(:focus-visible) {
+  outline: none;
+}
+
+input.border-0:focus,
+textarea.border-0:focus,
+select.border-0:focus {
+  outline: none;
+  box-shadow: none !important;
+}
+
+#quickLedgerForm > div:first-child:focus-within {
+  box-shadow: 0 0 0 1px rgba(31, 30, 29, 0.16);
+}
+
+#quickIncomeForm > div:first-child:focus-within {
+  box-shadow: 0 0 0 1px rgba(46, 111, 94, 0.22);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--accent-clay);
+}
+
+/* ==================== 公共层与卡片容器 ==================== */
+:where(.surface-card) {
+  border-radius: var(--radius-card);
+}
+
+.surface-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-ambient);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bento-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-ambient);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.composer-shell {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-composer);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.composer-shell:focus-within {
+  border-color: var(--accent-charcoal);
+  box-shadow: 0 0 0 1px rgba(31, 30, 29, 0.16), var(--shadow-composer);
+}
+
+/* ==================== 胶囊按钮与标签系统 ==================== */
+.btn-primary,
+.btn-clay,
+.btn-secondary,
+.btn-tonal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-charcoal);
+  color: var(--bg-canvas);
+  border: 1px solid var(--accent-charcoal);
+}
+
+.btn-primary:not(:disabled):hover {
+  background-color: var(--bg-charcoal-hover);
+  border-color: var(--bg-charcoal-hover);
+}
+
+.btn-clay {
+  background-color: var(--accent-clay);
+  color: var(--bg-surface);
+  border: 1px solid var(--accent-clay);
+}
+
+.btn-clay:not(:disabled):hover {
+  background-color: var(--accent-clay-hover);
+  border-color: var(--accent-clay-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background-color: var(--bg-tonal);
+  border-color: var(--border-hover);
+}
+
+.btn-tonal {
+  background-color: var(--bg-tonal);
+  color: var(--text-primary);
+  border: 1px solid transparent;
+}
+
+.btn-tonal:not(:disabled):hover {
+  background-color: var(--bg-pill);
+}
+
+.btn-primary.hidden,
+.btn-clay.hidden,
+.btn-secondary.hidden,
+.btn-tonal.hidden {
+  display: none;
+}
+
+.chip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-tonal);
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.chip-pill:hover {
+  background-color: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.chip-pill.is-active {
+  background-color: var(--bg-pill);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ==================== 语义徽章与状态瓦片 ==================== */
+.badge-forest {
+  background-color: var(--semantic-forest-soft);
+  color: var(--semantic-forest);
+  border: 1px solid var(--semantic-forest-line);
+}
+
+.badge-brick {
+  background-color: var(--semantic-brick-soft);
+  color: var(--semantic-brick);
+  border: 1px solid var(--semantic-brick-line);
+}
+
+.badge-ochre {
+  background-color: var(--semantic-ochre-soft);
+  color: var(--semantic-ochre);
+  border: 1px solid var(--semantic-ochre-line);
+}
+
+.badge-neutral {
+  background-color: var(--bg-tonal);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.kpi-tile {
+  background-color: var(--bg-tonal);
+  border: 1px solid transparent;
+  border-radius: var(--radius-tonal);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.kpi-tile:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+}
+
+.bill-row {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.15s ease;
+}
+
+.bill-row:hover {
+  background-color: var(--bg-hover);
+}
+
+/* ==================== 工作台侧边栏（仿 Claude / Gemini） ==================== */
+.workspace-sidebar {
+  background-color: var(--bg-tonal);
+  border-right: none;
+  color: var(--text-secondary);
+}
+
+.nav-item {
+  position: relative;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.workspace-sidebar .nav-item {
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+.workspace-sidebar .nav-item:hover {
+  background-color: rgba(233, 229, 218, 0.55);
+  color: var(--text-primary);
+}
+
+.workspace-sidebar .nav-item.active {
+  background-color: var(--bg-pill);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.workspace-sidebar .nav-item.active::before {
+  display: none;
+}
+
+.nav-item .nav-desc {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 1px;
+  transition: color 0.16s ease;
+}
+
+.workspace-sidebar .nav-item:hover .nav-desc {
+  color: var(--text-secondary);
+}
+
+.workspace-sidebar .nav-item.active .nav-desc {
+  color: var(--text-secondary);
+}
+
+/* ==================== 移动端底栏（Material 3 Bottom Bar） ==================== */
+.mobile-bottom-nav {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+.mobile-nav-item {
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+
+.mobile-nav-item > span:first-child {
+  width: 3.25rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mobile-nav-item.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.mobile-nav-item.active > span:first-child {
+  background-color: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+/* ==================== 分段胶囊子标签（Subtab Rail） ==================== */
+.subtab-rail {
+  background-color: var(--bg-tonal);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  box-shadow: none;
+}
+
+.sub-tab-btn {
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sub-tab-btn.is-active {
+  color: var(--text-primary);
+}
+
+.sub-tab-btn.is-active svg {
+  color: var(--accent-clay);
+}
+
+/* ==================== 存钱打卡矩阵瓦片 ==================== */
+.week-tile {
+  border: none;
+  border-radius: 0.75rem;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease;
+}
+
+.week-tile:hover {
+  transform: translateY(-1px);
+}
+
+.week-tile-todo {
+  background-color: var(--bg-tonal);
+  color: var(--text-secondary);
+}
+
+.week-tile-todo:hover {
+  background-color: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.week-tile-step-1 {
+  background-color: #DCECE7;
+  color: #215346;
+}
+
+.week-tile-step-2 {
+  background-color: #438270;
+  color: var(--bg-surface);
+}
+
+.week-tile-step-3 {
+  background-color: var(--semantic-forest);
+  color: var(--bg-surface);
+}
+
+.week-tile-step-4 {
+  background-color: var(--accent-clay);
+  color: var(--bg-surface);
+}
+
+/* ==================== 移动端横向滚动条与安全字号 ==================== */
+div:has(> .sub-tab-btn) {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  div:has(> button.sub-tab-btn:nth-of-type(3)) {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 14px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent 100%);
+  }
+  div:has(> button.sub-tab-btn:nth-of-type(3))::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-row {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-right: 16px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent 100%);
+  }
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+  .scroll-row > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 移动端防止 iOS Safari 聚焦小于 16px 输入框触发自动放大（保留大号金额字号） */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.border-0):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ==================== 折叠面板与交互反馈 ==================== */
+details.fold > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.fold > summary::-webkit-details-marker {
+  display: none;
+}
+details.fold > summary .fold-icon {
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+details.fold[open] > summary .fold-icon {
+  transform: rotate(90deg);
+}
+
+#dataMenu > summary {
+  list-style: none;
+}
+#dataMenu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.is-armed {
+  background-color: var(--semantic-brick) !important;
+  color: var(--bg-surface) !important;
+  border-color: var(--semantic-brick) !important;
+}
+
+.copy-bill-btn {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+button:not(:disabled):not(.quick-ask):not(.kpi-tile):active,
+a.btn-primary:active,
+a.btn-clay:active,
+a.btn-secondary:active,
+a.btn-tonal:active {
+  transform: scale(0.985);
+}
+
+@keyframes resultPulseAnim {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 100, 66, 0.22);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(201, 100, 66, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 100, 66, 0);
+  }
+}
+
+.result-pulse {
+  animation: resultPulseAnim 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes waveFloat {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-14px);
+  }
+}
+
+.wave-anim {
+  animation: waveFloat 4.5s ease-in-out infinite;
+}
+
+/* ==================== AI 财商科普模块轻量增强 ==================== */
+.qa-chat-box {
+  height: 56vh;
+  min-height: 360px;
+  max-height: 620px;
+}
+
+.qa-chat-box.qa-chat-empty {
+  height: auto;
+  min-height: 88px;
+  max-height: none;
+}
+
+.knowledge-bare-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+@keyframes reportRevealAnim {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.report-reveal:not(.hidden) {
+  animation: reportRevealAnim 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qa-followup-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.45rem 0.625rem;
+}
+
+.qa-followup-label {
+  flex-shrink: 0;
+  padding-top: 0.45rem;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.qa-followup-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  flex: 1 1 16rem;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.qa-followup-chips.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.qa-followup-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.875rem;
+  background-color: var(--bg-tonal);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.qa-followup-chip:hover {
+  background-color: var(--bg-pill);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.qa-followup-arrow {
+  flex-shrink: 0;
+  opacity: 0.72;
+}

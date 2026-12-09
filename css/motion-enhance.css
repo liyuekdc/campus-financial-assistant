@@ -1,0 +1,311 @@
+/* ==========================================================================
+ * 校园财智通 · 流畅交互动效增强样式 (motion-enhance.css)
+ * ========================================================================== */
+
+:root {
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 1. 保留容器与控件各自过渡节奏，仅补充子标签滑动指示块 (.subtab-rail) */
+.subtab-rail {
+  position: relative;
+}
+
+.subtab-rail > .subtab-slider {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  border-radius: 9999px;
+  background: var(--bg-surface, #FFFFFF);
+  box-shadow: 0 1px 3px rgba(31, 30, 29, 0.07), 0 0 0 1px var(--border-subtle, #EAE6DC);
+  transition: transform 0.24s var(--motion-ease-out), width 0.24s var(--motion-ease-out), height 0.24s var(--motion-ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.subtab-rail > .sub-tab-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.subtab-rail.has-slider > .sub-tab-btn.is-active {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+/* 3. 视图与子页切换平滑上浮淡入 */
+@keyframes panelFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-section:not(.hidden),
+.sub-view:not(.hidden),
+#workspaceSummaryGrid:not(.hidden) {
+  animation: panelFadeSlide 0.24s var(--motion-ease-out);
+}
+
+/* 4. 资产盘点 5 步向导：方向性滑入 */
+@keyframes wizSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wizSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.bs-wiz-page.wiz-in-next {
+  animation: wizSlideFromRight 0.24s var(--motion-ease-out);
+}
+
+.bs-wiz-page.wiz-in-prev {
+  animation: wizSlideFromLeft 0.24s var(--motion-ease-out);
+}
+
+#bsWizardDots > span {
+  transition: width 0.26s var(--motion-ease-out), background-color 0.26s ease;
+}
+
+/* 5. 移动端底部导航激活微弹 */
+@keyframes navIconPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.mobile-nav-item.active svg {
+  animation: navIconPop 0.32s var(--motion-ease-spring);
+}
+
+/* 6. 下拉菜单 (#dataMenu) 与折叠详情 (details.fold) 展开动效 */
+@keyframes menuPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#dataMenu[open] > div {
+  transform-origin: top right;
+  animation: menuPopIn 0.18s var(--motion-ease-out);
+}
+
+details.fold[open] > *:not(summary) {
+  animation: panelFadeSlide 0.22s var(--motion-ease-out);
+}
+
+/* 7. 弹窗 (#apiSettingsModal / #overspendModal) 遮罩与主体弹簧进场 */
+@keyframes modalBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSheetPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#apiSettingsModal:not(.hidden),
+#overspendModal:not(.hidden) {
+  animation: modalBackdropFade 0.18s ease-out;
+}
+
+#apiSettingsModal:not(.hidden) > div,
+#overspendModal:not(.hidden) > div {
+  animation: modalSheetPop 0.24s var(--motion-ease-out);
+}
+
+/* 8. Toast 轻提示平滑滑入 */
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#toast:not(.hidden) {
+  animation: toastSlideUp 0.22s var(--motion-ease-out);
+}
+
+/* 9. 进度条、水波液面平滑过渡 */
+#bProgressBar,
+#bMiniBar,
+#irrHomeGaugeBar {
+  transition: width 0.42s var(--motion-ease-out), background-color 0.3s ease;
+}
+
+#waveFill {
+  transition: height 0.48s var(--motion-ease-out);
+}
+
+/* 10. 流水新入账高亮淡入 */
+@keyframes txRowFlash {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+    background-color: rgba(245, 230, 223, 0.72);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: rgba(245, 230, 223, 0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: transparent;
+  }
+}
+
+.tx-row-enter {
+  animation: txRowFlash 0.65s var(--motion-ease-out);
+}
+
+/* 11. 存钱打卡格子点亮弹性 Pop & 里程碑勋章解锁流光 */
+@keyframes savingsTilePop {
+  0% { transform: scale(0.92); }
+  50% { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+
+.tile-pop-anim {
+  animation: savingsTilePop 0.32s var(--motion-ease-spring);
+}
+
+@keyframes milestoneGlow {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(46, 111, 94, 0.24);
+  }
+  55% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 7px rgba(46, 111, 94, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(46, 111, 94, 0);
+  }
+}
+
+.badge-unlock-anim {
+  animation: milestoneGlow 0.55s var(--motion-ease-spring);
+}
+
+/* 12. AI 对话气泡方向入场 */
+@keyframes chatInRight {
+  from {
+    opacity: 0;
+    transform: translate(12px, 6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes chatInLeft {
+  from {
+    opacity: 0;
+    transform: translate(-10px, 6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.chat-bubble-user {
+  animation: chatInRight 0.22s var(--motion-ease-out);
+}
+
+.chat-bubble-ai {
+  animation: chatInLeft 0.26s var(--motion-ease-out);
+}
+
+/* 13. 表单校验 / 超支警示横向微抖 */
+@keyframes inputGentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.motion-shake {
+  animation: inputGentleShake 0.26s ease-in-out;
+}
+
+/* 14. 首页 Bento 卡片滚动错峰入场 (.js-reveal .reveal-up) */
+.js-reveal .reveal-up {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.46s var(--motion-ease-out),
+    transform 0.46s var(--motion-ease-out),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.js-reveal .reveal-up.is-revealed,
+.js-reveal .reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-reveal .bento-card.reveal-up.is-revealed:hover,
+.js-reveal .bento-card.reveal-up.is-visible:hover {
+  transform: translateY(-1px);
+  transition:
+    transform 0.2s var(--motion-ease-out),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  transition-delay: 0ms !important;
+}
+
+/* 15. 无障碍：系统开启减弱动效时全面收敛 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js-reveal .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

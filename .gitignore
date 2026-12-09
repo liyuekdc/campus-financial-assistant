@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.workbuddy/
+.vscode/
+.idea/
+*.zip
+*.rar
+.DS_Store
+Thumbs.db
+*.log
